@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Aperçu des signatures CSE HAVEA</title>
+    <style>
+        body { font-family: Arial, Helvetica, sans-serif; margin: 0; background: #f4f5f7; color: #222; }
+        header { background: #fff; border-bottom: 1px solid #ddd; padding: 16px 24px; }
+        header h1 { margin: 0; font-size: 18px; }
+        header p { margin: 4px 0 0; font-size: 13px; color: #666; }
+        main { padding: 16px 24px 40px; display: grid; gap: 16px; max-width: 900px; }
+        .carte { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 16px; }
+        .carte h2 { margin: 0 0 12px; font-size: 13px; font-weight: normal; color: #666; }
+        .faux-mail { border-top: 1px dashed #ccc; padding-top: 12px; }
+        .alerte { margin-top: 10px; font-size: 13px; color: #a4262c; }
+        .ok { color: #107c10; }
+        .resume { font-size: 14px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Aperçu des signatures CSE HAVEA</h1>
+        <p>Cette page affiche la signature de chaque élu telle que le complément l'insérera.
+           Elle utilise le même fichier launchevent.js que le complément.</p>
+    </header>
+    <main id="liste"></main>
+
+    <script>
+        window.erreursLaunchevent = [];
+        window.addEventListener("error", function (e) {
+            window.erreursLaunchevent.push(e.message + (e.lineno ? " (ligne " + e.lineno + ")" : ""));
+        });
+    </script>
+    <script src="launchevent.js?v=apercu" type="text/javascript"></script>
+    <script>
+        (function () {
+            const liste = document.getElementById("liste");
+            if (typeof ELUS === "undefined" || typeof construireSignature === "undefined") {
+                liste.innerHTML = '<div class="carte alerte"><strong>launchevent.js contient une erreur : aucune signature ne sera ajoutée tant qu\'elle n\'est pas corrigée.</strong><br>' +
+                    "Vérifiez les virgules entre les élus, les guillemets et les crochets autour des fonctions.<br>" +
+                    "Détail technique : " + (window.erreursLaunchevent.join(" ; ") || "fichier introuvable") + "</div>";
+                return;
+            }
+            const adresses = Object.keys(ELUS);
+            let nbAlertes = 0;
+
+            const resume = document.createElement("div");
+            resume.className = "carte resume";
+            liste.appendChild(resume);
+
+            adresses.forEach(function (adresse) {
+                const elu = ELUS[adresse];
+                const alertes = [];
+                if (adresse !== adresse.toLowerCase()) alertes.push("L'adresse doit être écrite en minuscules.");
+                if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(adresse)) alertes.push("L'adresse ne ressemble pas à une adresse mail.");
+                if (!elu || !nonVide(elu.nom)) alertes.push("Le nom est vide.");
+                if (elu && !Array.isArray(elu.fonctions)) alertes.push("« fonctions » doit être une liste entre crochets [ ].");
+                if (elu && Array.isArray(elu.fonctions) && elu.fonctions.filter(nonVide).length > 3) alertes.push("Plus de 3 fonctions : seules les 3 premières sont affichées.");
+                if (elu && nonVide(elu.telephone) && numeroPourLien(elu.telephone).replace("+", "").length < 9) alertes.push("Le numéro de téléphone semble incomplet.");
+                if (/à compléter/i.test(JSON.stringify(elu))) alertes.push("Des informations « à compléter » restent dans la fiche.");
+                nbAlertes += alertes.length;
+
+                const carte = document.createElement("section");
+                carte.className = "carte";
+                const titre = document.createElement("h2");
+                titre.textContent = adresse;
+                carte.appendChild(titre);
+
+                const mail = document.createElement("div");
+                mail.className = "faux-mail";
+                mail.innerHTML = '<p style="margin:0 0 16px;font-family:Calibri,Arial,sans-serif;font-size:14px;">Bonjour,<br><br>Voici ma réponse concernant votre demande.</p>' +
+                    construireSignature(adresse, elu || { nom: "", fonctions: [] }, CONFIG.logoUrl);
+                carte.appendChild(mail);
+
+                if (alertes.length) {
+                    const a = document.createElement("div");
+                    a.className = "alerte";
+                    a.innerHTML = alertes.map(function (t) { return "⚠ " + echapperHtml(t); }).join("<br>");
+                    carte.appendChild(a);
+                }
+                liste.appendChild(carte);
+            });
+
+            if (CONFIG.adressePostale && /à compléter/i.test(CONFIG.adressePostale)) nbAlertes++;
+            resume.innerHTML = "<strong>" + adresses.length + " élu(s)</strong> dans la liste. " +
+                (nbAlertes ? '<span class="alerte">' + nbAlertes + " point(s) à corriger, voir ci-dessous" +
+                    (/à compléter/i.test(CONFIG.adressePostale) ? " (et l'adresse postale dans CONFIG)" : "") + ".</span>"
+                           : '<span class="ok">Aucune anomalie détectée.</span>');
+        })();
+    </script>
+</body>
+</html>
