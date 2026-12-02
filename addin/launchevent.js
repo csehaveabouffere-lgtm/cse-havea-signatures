@@ -36,7 +36,7 @@ const CONFIG = {
   police: "Arial,sans-serif",
   couleurNom: "#005052", // nom (14 px)
   couleurFonctions: "#005052", // fonctions (10 px)
-  couleurTelephone: "#005052", // téléphone (11 px), si renseigné
+  couleurTelephone: "#70999B", // téléphone (9 px), si renseigné
   couleurLien: "#397C91", // adresse mail (11 px, soulignée)
   couleurAdresse: "#70999B", // adresse postale (9 px)
 
@@ -61,11 +61,10 @@ const ELUS = {
     telephone: "",
   },
 
-  // Exemple avec téléphone : à remplacer par un vrai élu ou à supprimer.
-  "pnom@csehavea.com": {
-    nom: "Prénom Nom",
-    fonctions: ["Fonction à compléter"],
-    telephone: "06 00 00 00 00",
+  "ejorquera@csehavea.com": {
+    nom: "Elodie Jorquera",
+    fonctions: ["Commission ASC"],
+    telephone: "+33 6 99 81 17 81",
   },
 
   // Modèle à copier pour chaque élu :
@@ -126,13 +125,13 @@ function construireSignature(adresse, elu, srcLogo) {
 
   if (nonVide(elu.telephone)) {
     texte +=
-      '<div style="padding-top:7px;font-size:11px;color:' + c.couleurTelephone + ';">' +
+      '<div style="padding-top:5px;font-size:9px;">' +
       '<a href="tel:' + echapperHtml(numeroPourLien(elu.telephone)) + '" style="color:' + c.couleurTelephone +
       ';text-decoration:none;">' + echapperHtml(elu.telephone) + "</a></div>";
   }
 
   texte +=
-    '<div style="padding-top:' + (nonVide(elu.telephone) ? 2 : 7) + 'px;font-size:11px;">' +
+    '<div style="padding-top:' + (nonVide(elu.telephone) ? 3 : 7) + 'px;font-size:11px;">' +
     '<a href="mailto:' + echapperHtml(adresse) + '" style="color:' + c.couleurLien +
     ';text-decoration:underline;">' + echapperHtml(adresse) + "</a></div>";
 
