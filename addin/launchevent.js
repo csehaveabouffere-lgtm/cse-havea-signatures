@@ -67,6 +67,72 @@ const ELUS = {
     telephone: "+33 6 99 81 17 81",
   },
 
+  "mblanloeil@csehavea.com": {
+    nom: "Mélina Blanloeil",
+    fonctions: ["Trésorière adjointe", "Commission ASC"],
+    telephone: "+33 6 29 93 23 27",
+  },
+
+  "cmornet@csehavea.com": {
+    nom: "Cécilia Mornet",
+    fonctions: ["Trésorière du CSE", "Commission ASC"],
+    telephone: "",
+  },
+
+  "kbrethome@csehavea.com": {
+    nom: "Karine Brethome",
+    fonctions: ["Commission SSCT"],
+    telephone: "",
+  },
+
+  "mlebian@csehavea.com": {
+    nom: "Muriel Le Bian",
+    fonctions: ["Commission SSCT", "Déléguée syndicale CFDT"],
+    telephone: "",
+  },
+
+  "lbartel@csehavea.com": {
+    nom: "Laurent Bartel",
+    fonctions: ["Commission SSCT"],
+    telephone: "",
+  },
+
+  "cfoulonneau@csehavea.com": {
+    nom: "Corinne Foulonneau",
+    fonctions: ["Secrétaire adjointe du CSE", "Commission ASC"],
+    telephone: "+33 2 51 09 07 18",
+  },
+
+  "vmouille@csehavea.com": {
+    nom: "Véronique Mouille",
+    fonctions: [],
+    telephone: "",
+  },
+
+  "ahervouet@csehavea.com": {
+    nom: "Alexandre Hervouet",
+    fonctions: ["Commission ASC"],
+    telephone: "+33 6 58 49 89 14",
+  },
+
+  "ndallet@csehavea.com": {
+    nom: "Nelly Dallet",
+    fonctions: ["Référente Harcèlement"],
+    telephone: "+33 7 65 17 70 28",
+  },
+
+  "vegonneau@csehavea.com": {
+    nom: "Vanessa Egonneau",
+    fonctions: ["Commission SSCT"],
+    telephone: "",
+  },
+
+  "hjardin@csehavea.com": {
+    nom: "Hélène Jardin",
+    fonctions: [],
+    telephone: "",
+  },
+
   // Modèle à copier pour chaque élu :
   // "adresse@csehavea.com": {
   //   nom: "Prénom Nom",
